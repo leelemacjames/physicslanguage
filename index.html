@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Language: A Peculiar Vocabulary</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 { color: #667eea; margin-bottom: 10px; text-align: center; }
+        .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 1.1em; }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover { background: #dee2e6; }
+        .tab.active { background: #667eea; color: white; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .stage {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 3px solid #667eea;
+        }
+        
+        .stage h2 { color: #667eea; margin-bottom: 20px; }
+        
+        .info-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-box h3 { color: #856404; margin-bottom: 10px; }
+        .info-box p { color: #856404; line-height: 1.8; margin-bottom: 10px; }
+        
+        .word-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: transform 0.2s;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .word-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .word-type {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+        
+        .noun { background: #3b82f6; color: white; }
+        .verb { background: #ef4444; color: white; }
+        .adjective { background: #10b981; color: white; }
+        
+        .example {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .example strong {
+            color: #0d47a1;
+        }
+        
+        .cloze-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #667eea;
+        }
+        
+        .cloze-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .cloze-text {
+            font-size: 1.15em;
+            line-height: 2.2;
+            color: #333;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .blank {
+            display: inline-block;
+            min-width: 100px;
+            padding: 5px 10px;
+            margin: 0 5px;
+            border-bottom: 2px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #667eea;
+            background: #f0f0f0;
+        }
+        
+        .blank:hover { background: #e0e0e0; }
+        .blank.revealed {
+            color: #155724;
+            background: #d4edda;
+            border-radius: 5px;
+        }
+        
+        .question-box {
+            background: #e7f3ff;
+            border: 3px solid #2196F3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .question-box h3 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+        
+        .mcq-option {
+            padding: 12px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .mcq-option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        
+        .mcq-option.selected {
+            background: #e7f3ff;
+            border-color: #2196F3;
+        }
+        
+        .mcq-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .mcq-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 10px 5px;
+        }
+        
+        button:hover { background: #5568d3; }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 The Peculiar Language of Physics</h1>
+        <p class="subtitle">Nouns, verbs, and adjectives that have special meanings in physics</p>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('intro')">Introduction</button>
+            <button class="tab" onclick="showTab('nouns')">Nouns</button>
+            <button class="tab" onclick="showTab('verbs')">Verbs</button>
+            <button class="tab" onclick="showTab('adjectives')">Adjectives</button>
+            <button class="tab" onclick="showTab('cloze')">Cloze Activities</button>
+            <button class="tab" onclick="showTab('questions')">Questions</button>
+        </div>
+        
+        <!-- INTRODUCTION TAB -->
+        <div id="intro" class="tab-content active">
+            <div class="stage">
+                <h2>🎭 Why Physics Language is Peculiar</h2>
+                
+                <div class="info-box">
+                    <h3>Everyday Words with Precise Meanings</h3>
+                    <p>Physics borrows ordinary words from everyday language but gives them <strong>highly specific, technical meanings</strong>.</p>
+                    <p>This can create confusion! A "fluid" in everyday language might mean "smooth" or "flowing," but in physics it's a precise category that includes both liquids AND gases.</p>
+                </div>
+                
+                <div class="info-box" style="background: #e7f3ff; border-color: #2196F3;">
+                    <h3 style="color: #0d47a1;">Three Categories of Physics Vocabulary</h3>
+                    <p style="color: #0d47a1;"><span class="noun">NOUNS</span> - Objects and concepts (cylinder, vessel, medium, interface)</p>
+                    <p style="color: #0d47a1;"><span class="verb">VERBS</span> - Actions and processes (collide, generate, transform, deplete)</p>
+                    <p style="color: #0d47a1;"><span class="adjective">ADJECTIVES</span> - Properties and states (rigid, static, elastic, inelastic)</p>
+                </div>
+                
+                <div class="stage">
+                    <h3>Common Pitfalls</h3>
+                    
+                    <div class="example">
+                        <strong>❌ Common Error:</strong> "The block is static"<br>
+                        <strong>✓ Physics Usage:</strong> "The block is stationary" or "The friction is static"<br>
+                        <em>Explanation: "Static" describes forces (static friction), not objects at rest.</em>
+                    </div>
+                    
+                    <div class="example">
+                        <strong>❌ Common Error:</strong> "The water flows in the tube"<br>
+                        <strong>✓ Physics Usage:</strong> "The fluid flows through the vessel" or "The liquid flows in the pipe"<br>
+                        <em>Explanation: "Vessel" and "fluid" are more precise physics terms.</em>
+                    </div>
+                    
+                    <div class="example">
+                        <strong>❌ Common Error:</strong> "The ball hits the wall"<br>
+                        <strong>✓ Physics Usage:</strong> "The sphere strikes the surface" or "The projectile collides with the barrier"<br>
+                        <em>Explanation: Physics prefers precise geometric terms and action verbs.</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NOUNS TAB -->
+        <div id="nouns" class="tab-content">
+            <div class="stage">
+                <h2>📦 Physics Nouns</h2>
+                
+                <div class="word-card">
+                    <span class="word-type noun">NOUN</span>
+                    <h3>Cylinder</h3>
+                    <p><strong>Definition:</strong> A geometric solid with circular cross-section and uniform diameter along its length.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> A <span class="highlight">cylinder</span> of mass 2 kg and radius 0.1 m rolls down an incline.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> The piston moves inside a <span class="highlight">cylindrical</span> chamber compressing the gas.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> Calculate the moment of inertia of a solid <span class="highlight">cylinder</span> about its central axis.
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type noun">NOUN</span>
+                    <h3>Block</h3>
+                    <p><strong>Definition:</strong> A rectangular solid object, often used as a simplified model in mechanics problems.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> A <span class="highlight">block</span> of mass 5 kg rests on a frictionless surface.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> Two <span class="highlight">blocks</span> connected by a string pass over a pulley.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> The <span class="highlight">block</span> accelerates down the inclined plane at 3 m/s².
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type noun">NOUN</span>
+                    <h3>Vessel</h3>
+                    <p><strong>Definition:</strong> A container designed to hold fluids (liquids or gases), often under pressure.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> Gas is contained in a sealed <span class="highlight">vessel</span> at constant volume.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> The pressure in the <span class="highlight">vessel</span> increases when temperature rises.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> A <span class="highlight">vessel</span> filled with water has a hole at the bottom.
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Slope / Incline</h3>
+                        <p><strong>Definition:</strong> A flat surface tilted at an angle to the horizontal.</p>
+                        <div class="example">A block slides down a <span class="highlight">slope</span> of angle 30°.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Coil</h3>
+                        <p><strong>Definition:</strong> A wire wound in a spiral or helix, used in electromagnetic applications.</p>
+                        <div class="example">The magnetic field inside a <span class="highlight">coil</span> is uniform.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Circuit</h3>
+                        <p><strong>Definition:</strong> A closed loop through which electric current can flow.</p>
+                        <div class="example">Calculate the total resistance in the <span class="highlight">circuit</span>.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Medium</h3>
+                        <p><strong>Definition:</strong> The substance through which waves propagate or objects move.</p>
+                        <div class="example">Light travels through the <span class="highlight">medium</span> at reduced speed.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Body</h3>
+                        <p><strong>Definition:</strong> Any object with mass, especially when considering its motion or forces acting on it.</p>
+                        <div class="example">A <span class="highlight">body</span> in uniform circular motion experiences centripetal acceleration.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Interface</h3>
+                        <p><strong>Definition:</strong> The boundary surface between two different media or materials.</p>
+                        <div class="example">Refraction occurs at the <span class="highlight">interface</span> between air and water.</div>
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type noun">NOUN</span>
+                    <h3>Fluid</h3>
+                    <p><strong>Definition:</strong> A substance (liquid or gas) that flows and takes the shape of its container.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> The <span class="highlight">fluid</span> exerts pressure on the walls of the container.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> Both air and water are <span class="highlight">fluids</span> and obey Bernoulli's equation.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> Viscosity measures a <span class="highlight">fluid's</span> resistance to flow.
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Arrow</h3>
+                        <p><strong>Definition:</strong> A symbol or line indicating direction; representation of a vector.</p>
+                        <div class="example">The <span class="highlight">arrow</span> shows the direction of the force.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Moment</h3>
+                        <p><strong>Definition:</strong> The turning effect of a force; torque.</p>
+                        <div class="example">Calculate the <span class="highlight">moment</span> about the pivot.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Interval</h3>
+                        <p><strong>Definition:</strong> The distance or time between two points, times, or events.</p>
+                        <div class="example">Measure the time <span class="highlight">interval</span> between pulses.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type noun">NOUN</span>
+                        <h3>Period</h3>
+                        <p><strong>Definition:</strong> The time taken for one complete cycle of a repeating motion.</p>
+                        <div class="example">The <span class="highlight">period</span> of oscillation is 2 seconds.</div>
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type noun">NOUN</span>
+                    <h3>Pivot</h3>
+                    <p><strong>Definition:</strong> The point or axis about which something rotates.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> The lever rotates about the <span class="highlight">pivot</span>.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> Place the <span class="highlight">pivot</span> at the center of mass for balance.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VERBS TAB -->
+        <div id="verbs" class="tab-content">
+            <div class="stage">
+                <h2>⚡ Physics Verbs</h2>
+                
+                <div class="word-card">
+                    <span class="word-type verb">VERB</span>
+                    <h3>Strike</h3>
+                    <p><strong>Definition:</strong> To hit or make contact with (implies impact with force).</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> The hammer <span class="highlight">strikes</span> the nail with a force of 100 N.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> Light <span class="highlight">strikes</span> the surface at an incident angle of 45°.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> When the pendulum <span class="highlight">strikes</span> the block, momentum is transferred.
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type verb">VERB</span>
+                    <h3>Collide</h3>
+                    <p><strong>Definition:</strong> To come together with force; to crash into each other.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> Two carts <span class="highlight">collide</span> elastically on a frictionless track.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> Gas molecules <span class="highlight">collide</span> with the walls of the container.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> After they <span class="highlight">collide</span>, the objects stick together (inelastic collision).
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type verb">VERB</span>
+                    <h3>Generate</h3>
+                    <p><strong>Definition:</strong> To produce or create (energy, fields, waves, etc.).</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> The dynamo <span class="highlight">generates</span> an emf of 12 volts.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> Moving charges <span class="highlight">generate</span> magnetic fields.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> Nuclear fission <span class="highlight">generates</span> enormous amounts of energy.
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Deplete</h3>
+                        <p><strong>Definition:</strong> To reduce or exhaust a supply (energy, charge, resources).</p>
+                        <div class="example">The battery <span class="highlight">depletes</span> its charge over time.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Transform</h3>
+                        <p><strong>Definition:</strong> To change from one form to another (especially energy).</p>
+                        <div class="example">Kinetic energy <span class="highlight">transforms</span> into heat energy.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Translate</h3>
+                        <p><strong>Definition:</strong> To move in a straight line without rotation.</p>
+                        <div class="example">The block <span class="highlight">translates</span> along the x-axis at constant velocity.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Propagate</h3>
+                        <p><strong>Definition:</strong> To travel or spread through a medium (waves, disturbances).</p>
+                        <div class="example">Sound waves <span class="highlight">propagate</span> through air at 340 m/s.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Radiate</h3>
+                        <p><strong>Definition:</strong> To emit energy in the form of waves or particles.</p>
+                        <div class="example">The hot object <span class="highlight">radiates</span> thermal energy.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Accelerate</h3>
+                        <p><strong>Definition:</strong> To change velocity (speed or direction).</p>
+                        <div class="example">The car <span class="highlight">accelerates</span> from rest at 2 m/s².</div>
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type verb">VERB</span>
+                    <h3>Remain / Stay (Stationary, At Rest)</h3>
+                    <p><strong>Definition:</strong> To continue in a state without changing (especially position).</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> The object <span class="highlight">remains</span> at rest until an external force acts.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> The temperature <span class="highlight">remains</span> constant during the phase change.
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Slide / Slides</h3>
+                        <p><strong>Definition:</strong> To move smoothly along a surface.</p>
+                        <div class="example">The block <span class="highlight">slides</span> down the frictionless incline.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Pivot / Pivots</h3>
+                        <p><strong>Definition:</strong> To rotate about a fixed point.</p>
+                        <div class="example">The rod <span class="highlight">pivots</span> about its end.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Topple / Topples</h3>
+                        <p><strong>Definition:</strong> To lose balance and fall over.</p>
+                        <div class="example">The tower <span class="highlight">topples</span> when the center of gravity is outside the base.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type verb">VERB</span>
+                        <h3>Fall / Falls</h3>
+                        <p><strong>Definition:</strong> To move downward under the force of gravity.</p>
+                        <div class="example">The object <span class="highlight">falls</span> freely with acceleration g.</div>
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type verb">VERB</span>
+                    <h3>Point / Points</h3>
+                    <p><strong>Definition:</strong> To be directed toward; to indicate direction.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> The vector <span class="highlight">points</span> in the positive x-direction.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> The compass needle <span class="highlight">points</span> north.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ADJECTIVES TAB -->
+        <div id="adjectives" class="tab-content">
+            <div class="stage">
+                <h2>✨ Physics Adjectives</h2>
+                
+                <div class="word-card">
+                    <span class="word-type adjective">ADJECTIVE</span>
+                    <h3>Rigid</h3>
+                    <p><strong>Definition:</strong> Not able to deform or bend; maintaining fixed shape and volume.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> A <span class="highlight">rigid</span> body rotates without changing its shape.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> The rod is assumed to be perfectly <span class="highlight">rigid</span> (no bending).
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> <span class="highlight">Rigid</span> body dynamics applies when deformation is negligible.
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type adjective">ADJECTIVE</span>
+                    <h3>Flexible / Elastic</h3>
+                    <p><strong>Definition:</strong> Able to deform and return to original shape; stores energy when deformed.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> An <span class="highlight">elastic</span> collision conserves kinetic energy.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> The spring is perfectly <span class="highlight">elastic</span> and obeys Hooke's law.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> The material is <span class="highlight">flexible</span> within its elastic limit.
+                    </div>
+                </div>
+                
+                <div class="word-card">
+                    <span class="word-type adjective">ADJECTIVE</span>
+                    <h3>Static</h3>
+                    <p><strong>Definition:</strong> Not moving; at rest; or relating to forces in equilibrium.</p>
+                    <div class="example">
+                        <strong>Example 1:</strong> <span class="highlight">Static</span> friction prevents the block from sliding.
+                    </div>
+                    <div class="example">
+                        <strong>Example 2:</strong> The system is in <span class="highlight">static</span> equilibrium when all forces balance.
+                    </div>
+                    <div class="example">
+                        <strong>Example 3:</strong> <span class="highlight">Static</span> electricity builds up on the surface.
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Stationary</h3>
+                        <p><strong>Definition:</strong> Not moving; at rest (describes objects, not forces).</p>
+                        <div class="example">The observer is <span class="highlight">stationary</span> while the wave passes.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Uniform</h3>
+                        <p><strong>Definition:</strong> Constant; not changing with position or time.</p>
+                        <div class="example">The object moves with <span class="highlight">uniform</span> velocity.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Inelastic</h3>
+                        <p><strong>Definition:</strong> Not returning to original shape; losing kinetic energy in collisions.</p>
+                        <div class="example">In an <span class="highlight">inelastic</span> collision, the objects stick together.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Frictionless</h3>
+                        <p><strong>Definition:</strong> Having no friction; an idealized condition.</p>
+                        <div class="example">The surface is assumed to be <span class="highlight">frictionless</span>.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Ideal</h3>
+                        <p><strong>Definition:</strong> Perfect; theoretical; without real-world imperfections.</p>
+                        <div class="example">An <span class="highlight">ideal</span> gas obeys PV = nRT exactly.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Isolated</h3>
+                        <p><strong>Definition:</strong> Cut off from external interactions; no exchange with surroundings.</p>
+                        <div class="example">In an <span class="highlight">isolated</span> system, total momentum is conserved.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Coherent</h3>
+                        <p><strong>Definition:</strong> Having a fixed phase relationship (waves, light sources).</p>
+                        <div class="example"><span class="highlight">Coherent</span> light sources produce stable interference.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Viscous</h3>
+                        <p><strong>Definition:</strong> Having high resistance to flow (thick fluids).</p>
+                        <div class="example">Honey is more <span class="highlight">viscous</span> than water.</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Clockwise</h3>
+                        <p><strong>Definition:</strong> In the direction that clock hands move.</p>
+                        <div class="example">The wheel rotates in a <span class="highlight">clockwise</span> direction.</div>
+                    </div>
+                    
+                    <div class="word-card">
+                        <span class="word-type adjective">ADJECTIVE</span>
+                        <h3>Turning</h3>
+                        <p><strong>Definition:</strong> Rotating; changing direction.</p>
+                        <div class="example">The <span class="highlight">turning</span> effect is measured by the moment.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CLOZE ACTIVITIES TAB -->
+        <div id="cloze" class="tab-content">
+            <div class="stage">
+                <h2>📝 Cloze Activities</h2>
+                
+                <div class="cloze-section">
+                    <h3>Activity 1: Mechanics</h3>
+                    <div class="cloze-text">
+                        A <span class="blank" onclick="revealBlank(this)" data-answer="rigid">______</span> <span class="blank" onclick="revealBlank(this)" data-answer="cylinder">______</span> 
+                        of mass 5 kg rolls down a smooth <span class="blank" onclick="revealBlank(this)" data-answer="slope">______</span> without slipping. 
+                        When it reaches the bottom, it <span class="blank" onclick="revealBlank(this)" data-answer="collides">______</span> with a 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="stationary">______</span> <span class="blank" onclick="revealBlank(this)" data-answer="block">______</span>. 
+                        In an <span class="blank" onclick="revealBlank(this)" data-answer="elastic">______</span> collision, kinetic energy is conserved, 
+                        but in an <span class="blank" onclick="revealBlank(this)" data-answer="inelastic">______</span> collision, some energy 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="transforms">______</span> into heat.
+                    </div>
+                    <button onclick="revealAllBlanks()">Reveal All</button>
+                    <button onclick="resetBlanks()">Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>Activity 2: Thermodynamics</h3>
+                    <div class="cloze-text">
+                        An <span class="blank" onclick="revealBlank(this)" data-answer="ideal">______</span> gas is contained in a sealed 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="vessel">______</span> at constant volume. When heat is added, 
+                        the temperature <span class="blank" onclick="revealBlank(this)" data-answer="remains">______</span> 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="uniform">______</span> throughout the 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="fluid">______</span>. The gas molecules 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="collide">______</span> with the walls, exerting pressure. 
+                        A <span class="blank" onclick="revealBlank(this)" data-answer="viscous">______</span> fluid would resist flow more than 
+                        an <span class="blank" onclick="revealBlank(this)" data-answer="ideal">______</span> one.
+                    </div>
+                    <button onclick="revealAllBlanks()">Reveal All</button>
+                    <button onclick="resetBlanks()">Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>Activity 3: Electricity & Magnetism</h3>
+                    <div class="cloze-text">
+                        A <span class="blank" onclick="revealBlank(this)" data-answer="coil">______</span> of wire carries current in a closed 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="circuit">______</span>. The moving charges 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="generate">______</span> a magnetic field. As the battery 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="depletes">______</span> its energy, the current decreases. 
+                        In a <span class="blank" onclick="revealBlank(this)" data-answer="static">______</span> electric field, charges 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="remain">______</span> at rest. A charged 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="body">______</span> can 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="radiate">______</span> electromagnetic waves.
+                    </div>
+                    <button onclick="revealAllBlanks()">Reveal All</button>
+                    <button onclick="resetBlanks()">Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>Activity 4: Waves & Optics</h3>
+                    <div class="cloze-text">
+                        Light waves <span class="blank" onclick="revealBlank(this)" data-answer="propagate">______</span> through a transparent 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="medium">______</span>. When they 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="strike">______</span> the 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="interface">______</span> between two media, 
+                        they refract. <span class="blank" onclick="revealBlank(this)" data-answer="Coherent">______</span> sources produce 
+                        stable interference patterns. A <span class="blank" onclick="revealBlank(this)" data-answer="stationary">______</span> 
+                        observer sees waves with their original frequency, but a moving observer experiences the Doppler effect.
+                    </div>
+                    <button onclick="revealAllBlanks()">Reveal All</button>
+                    <button onclick="resetBlanks()">Reset</button>
+                </div>
+                
+                <div class="cloze-section">
+                    <h3>Activity 5: Rotational Motion</h3>
+                    <div class="cloze-text">
+                        A <span class="blank" onclick="revealBlank(this)" data-answer="rigid">______</span> 
+                        <span class="blank" onclick="revealBlank(this)" data-answer="body">______</span> rotates about a fixed axis. 
+                        While it rotates, its center of mass may <span class="blank" onclick="revealBlank(this)" data-answer="translate">______</span> 
+                        in a straight line. The <span class="blank" onclick="revealBlank(this)" data-answer="cylinder">______</span> has both 
+                        rotational and translational kinetic energy. If the surface is <span class="blank" onclick="revealBlank(this)" data-answer="frictionless">______</span>, 
+                        it would slide rather than roll. In an <span class="blank" onclick="revealBlank(this)" data-answer="isolated">______</span> 
+                        system, angular momentum is conserved.
+                    </div>
+                    <button onclick="revealAllBlanks()">Reveal All</button>
+                    <button onclick="resetBlanks()">Reset</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QUESTIONS TAB -->
+        <div id="questions" class="tab-content">
+            <div class="stage">
+                <h2>❓ 10 Questions on Physics Vocabulary</h2>
+                
+                <div class="question-box">
+                    <h3>Question 1: Which term correctly describes a wire wound in a spiral?</h3>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'A', this)">A) Circuit</div>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'B', this)">B) Coil</div>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'C', this)">C) Vessel</div>
+                    <div class="mcq-option" onclick="checkAnswer(1, 'D', this)">D) Medium</div>
+                    <div id="feedback-1" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 2: What word means "to change from one form to another"?</h3>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'A', this)">A) Translate</div>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'B', this)">B) Generate</div>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'C', this)">C) Transform</div>
+                    <div class="mcq-option" onclick="checkAnswer(2, 'D', this)">D) Propagate</div>
+                    <div id="feedback-2" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 3: Which adjective describes something that cannot deform?</h3>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'A', this)">A) Elastic</div>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'B', this)">B) Flexible</div>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'C', this)">C) Rigid</div>
+                    <div class="mcq-option" onclick="checkAnswer(3, 'D', this)">D) Viscous</div>
+                    <div id="feedback-3" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 4: The boundary between two different materials is called:</h3>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'A', this)">A) Medium</div>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'B', this)">B) Interface</div>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'C', this)">C) Surface</div>
+                    <div class="mcq-option" onclick="checkAnswer(4, 'D', this)">D) Body</div>
+                    <div id="feedback-4" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 5: Which verb means "to come together with force"?</h3>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'A', this)">A) Strike</div>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'B', this)">B) Collide</div>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'C', this)">C) Accelerate</div>
+                    <div class="mcq-option" onclick="checkAnswer(5, 'D', this)">D) Generate</div>
+                    <div id="feedback-5" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 6: A container designed to hold fluids is called a:</h3>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'A', this)">A) Block</div>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'B', this)">B) Cylinder</div>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'C', this)">C) Vessel</div>
+                    <div class="mcq-option" onclick="checkAnswer(6, 'D', this)">D) Circuit</div>
+                    <div id="feedback-6" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 7: Which word describes friction that prevents motion?</h3>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'A', this)">A) Kinetic</div>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'B', this)">B) Static</div>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'C', this)">C) Dynamic</div>
+                    <div class="mcq-option" onclick="checkAnswer(7, 'D', this)">D) Uniform</div>
+                    <div id="feedback-7" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 8: What includes BOTH liquids AND gases?</h3>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'A', this)">A) Solids</div>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'B', this)">B) Fluids</div>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'C', this)">C) Bodies</div>
+                    <div class="mcq-option" onclick="checkAnswer(8, 'D', this)">D) Media</div>
+                    <div id="feedback-8" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 9: To move in a straight line without rotation is to:</h3>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'A', this)">A) Rotate</div>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'B', this)">B) Translate</div>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'C', this)">C) Oscillate</div>
+                    <div class="mcq-option" onclick="checkAnswer(9, 'D', this)">D) Accelerate</div>
+                    <div id="feedback-9" class="feedback"></div>
+                </div>
+                
+                <div class="question-box">
+                    <h3>Question 10: A collision where objects stick together is:</h3>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'A', this)">A) Elastic</div>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'B', this)">B) Perfectly inelastic</div>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'C', this)">C) Rigid</div>
+                    <div class="mcq-option" onclick="checkAnswer(10, 'D', this)">D) Static</div>
+                    <div id="feedback-10" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(name) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Cloze activities
+        function revealBlank(element) {
+            if (element.classList.contains('revealed')) return;
+            element.textContent = element.dataset.answer;
+            element.classList.add('revealed');
+        }
+        
+        function revealAllBlanks() {
+            document.querySelectorAll('.blank:not(.revealed)').forEach(blank => {
+                blank.textContent = blank.dataset.answer;
+                blank.classList.add('revealed');
+            });
+        }
+        
+        function resetBlanks() {
+            document.querySelectorAll('.blank').forEach(blank => {
+                blank.classList.remove('revealed');
+                const answer = blank.dataset.answer;
+                blank.textContent = '_'.repeat(Math.min(answer.length, 12));
+            });
+        }
+        
+        // MCQ
+        const answers = {
+            1: 'B',  // Coil
+            2: 'C',  // Transform
+            3: 'C',  // Rigid
+            4: 'B',  // Interface
+            5: 'B',  // Collide
+            6: 'C',  // Vessel
+            7: 'B',  // Static
+            8: 'B',  // Fluids
+            9: 'B',  // Translate
+            10: 'B'  // Perfectly inelastic
+        };
+        
+        function checkAnswer(qNum, choice, element) {
+            const correct = answers[qNum] === choice;
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            
+            // Remove previous selections
+            element.parentElement.querySelectorAll('.mcq-option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            element.classList.add('selected');
+            
+            if (correct) {
+                element.classList.add('correct');
+                if (!element.textContent.includes('✓')) {
+                    element.textContent = element.textContent + ' ✓';
+                }
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Correct!';
+                feedback.style.display = 'block';
+            } else {
+                element.classList.add('incorrect');
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '✗ Incorrect. Try again!';
+                feedback.style.display = 'block';
+            }
+        }
+        
+        // Initialize
+        resetBlanks();
+    </script>
+</body>
+</html>
